@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/dcycle/eventbrite_one_way_sync/tree/1.x.svg?style=svg)](https://circleci.com/gh/dcycle/eventbrite_one_way_sync/tree/1.x)
+[![GitHub Actions](https://github.com/dcycle/eventbrite_one_way_sync/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 Eventbrite Event One-Way Sync
 =====
