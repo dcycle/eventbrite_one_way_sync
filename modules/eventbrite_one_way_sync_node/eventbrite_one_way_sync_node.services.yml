@@ -1,18 +1,18 @@
 ---
 services:
   eventbrite_one_way_sync_node.node_factory:
-    class: Drupal\eventbrite_one_way_sync_node\EventNode\NodeFactory
-
+    class: >-
+      Drupal\eventbrite_one_way_sync_node\EventNode\NodeFactory
   eventbrite_one_way_sync_node:
     class: Drupal\eventbrite_one_way_sync_node\EventbriteOneWaySyncNode
-    autowire: true
-
+    arguments:
+      - '@eventbrite_one_way_sync_node.field_mapper'
   eventbrite_one_way_sync_node.config:
-    class: Drupal\eventbrite_one_way_sync_node\Config\Config
-
+    class: >-
+      Drupal\eventbrite_one_way_sync_node\Config\Config
   eventbrite_one_way_sync_node.field_mapper:
-    class: Drupal\eventbrite_one_way_sync_node\FieldMapper\FieldMapper
-
+    class: >-
+      Drupal\eventbrite_one_way_sync_node\FieldMapper\FieldMapper
   Drupal\eventbrite_one_way_sync_node\Hook\EventbriteOneWaySyncNodeHooks:
     class: Drupal\eventbrite_one_way_sync_node\Hook\EventbriteOneWaySyncNodeHooks
     autowire: true
