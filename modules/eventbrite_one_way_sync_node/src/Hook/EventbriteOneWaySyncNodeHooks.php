@@ -15,7 +15,7 @@ class EventbriteOneWaySyncNodeHooks {
    * Implements hook_entity_presave().
    */
   #[Hook('entity_presave')]
-  public function entityPresave(\Drupal\Core\Entity\EntityInterface $entity) {
+  public function entityPresave(EntityInterface $entity) {
     eventbrite_one_way_sync_node()->hookPresave($entity);
   }
 
