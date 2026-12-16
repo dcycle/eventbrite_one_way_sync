@@ -19,4 +19,12 @@ interface EventbriteOneWaySyncNodeInterface {
    */
   public function process(EventbriteEventValidInterface $event);
 
+  /**
+   * Run the entity_presave hook.
+   *
+   * @param \Drupal\Core\Entity\EntityInterface $entity
+   *   An entity.
+   */
+  public function hookPresave(EntityInterface $entity);
+
 }

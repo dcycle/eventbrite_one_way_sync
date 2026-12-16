@@ -2,9 +2,11 @@
 
 namespace Drupal\eventbrite_one_way_sync_node;
 
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\eventbrite_one_way_sync\EventbriteEvent\EventbriteEventValidInterface;
 use Drupal\eventbrite_one_way_sync_node\FieldMapper\FieldMapper;
 use Drupal\eventbrite_one_way_sync_node\Utilities\DependencyInjection;
+
 
 /**
  * EventbriteOneWaySyncNode singleton.
