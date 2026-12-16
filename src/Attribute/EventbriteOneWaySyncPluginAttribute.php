@@ -32,10 +32,16 @@ class EventbriteOneWaySyncPluginAttribute extends Plugin {
   public $weight;
 
   /**
-   * Constructs an Eventbrite One Way Sync Plugin attribute.
+   * Constructs an EntityInheritPlugin attribute.
    *
-   * @param array $values
-   *   The plugin definition values.
+   * @param string $id
+   *   The plugin ID.
+   * @param string|\Drupal\Core\StringTranslation\TranslatableMarkup|null $description
+   *   A brief description of the plugin.
+   * @param array $examples
+   *   Examples of how to use the plugin.
+   * @param float $weight
+   *   The plugin weight.
    */
   public function __construct(
     string $id,
