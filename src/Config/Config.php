@@ -71,7 +71,7 @@ class Config implements ConfigInterface {
 
     $config = $this->allApiKeys();
 
-    if (!is_array($config)) {
+    if (empty($config)) {
       throw new \Exception('The config for eventbrite_one_way_sync.settings.api-keys is not an array, please see README.md for eventbrite_one_way_sync on how to set up the api keys.');
     }
 

@@ -38,12 +38,16 @@ class EventbriteOneWaySyncPluginAttribute extends Plugin {
    *   The plugin definition values.
    */
   public function __construct(
-    array $values = [],
+    string $id,
+    $description = NULL,
+    array $examples = [],
+    float $weight = 0,
   ) {
-    parent::__construct($values);
-    $this->description = $values['description'] ?? '';
-    $this->examples = $values['examples'] ?? [];
-    $this->weight = $values['weight'] ?? 0;
+    parent::__construct($id);
+
+    $this->description = $description;
+    $this->examples = $examples;
+    $this->weight = $weight;
   }
 
 }
