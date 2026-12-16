@@ -3,7 +3,6 @@
 namespace Drupal\eventbrite_one_way_sync_node\Hook;
 
 use Drupal\Core\Entity\EntityInterface;
-use Drupal\eventbrite_one_way_sync_node\EventbriteOneWaySyncNodeInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 
 /**
