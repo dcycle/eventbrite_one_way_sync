@@ -1,0 +1,49 @@
+<?php
+
+namespace Drupal\eventbrite_one_way_sync\Attribute;
+
+use Drupal\Component\Plugin\Attribute\Plugin;
+
+/**
+ * Defines an Eventbrite One Way Sync Plugin attribute.
+ */
+#[\Attribute(\Attribute::TARGET_CLASS)]
+class EventbriteOneWaySyncPluginAttribute extends Plugin {
+
+  /**
+   * A brief, human-readable description of the plugin.
+   *
+   * @var string|\Drupal\Core\StringTranslation\TranslatableMarkup
+   */
+  public $description;
+
+  /**
+   * Examples of how to use the plugin.
+   *
+   * @var array
+   */
+  public $examples;
+
+  /**
+   * How this plugin should be ordered.
+   *
+   * @var float
+   */
+  public $weight;
+
+  /**
+   * Constructs an Eventbrite One Way Sync Plugin attribute.
+   *
+   * @param array $values
+   *   The plugin definition values.
+   */
+  public function __construct(
+    array $values = [],
+  ) {
+    parent::__construct($values);
+    $this->description = $values['description'] ?? '';
+    $this->examples = $values['examples'] ?? [];
+    $this->weight = $values['weight'] ?? 0;
+  }
+
+}
