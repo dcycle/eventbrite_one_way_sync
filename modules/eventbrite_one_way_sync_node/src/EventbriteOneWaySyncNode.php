@@ -39,7 +39,7 @@ class EventbriteOneWaySyncNode implements EventbriteOneWaySyncNodeInterface {
   }
 
   /**
-   * Testable implementation of hook_presave().
+   * {@inheritdoc}
    */
   public function hookPresave(EntityInterface $entity) {
     $this->fieldMapper->hookEntityPresave($entity);

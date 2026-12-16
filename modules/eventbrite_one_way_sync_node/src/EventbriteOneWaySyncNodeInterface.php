@@ -20,7 +20,7 @@ interface EventbriteOneWaySyncNodeInterface {
   public function process(EventbriteEventValidInterface $event);
 
   /**
-   * Run the entity_presave hook.
+   * Testable Implements hook_entity_presave().
    *
    * @param \Drupal\Core\Entity\EntityInterface $entity
    *   An entity.
