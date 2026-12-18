@@ -4,4 +4,4 @@
 #
 set -e
 
-docker-compose exec -T drupal /bin/bash -c 'drush ev "eventbrite_one_way_sync()->endToEndTest()->run();"'
+docker compose exec -T drupal /bin/bash -c 'drush ev "eventbrite_one_way_sync()->endToEndTest()->run();"'

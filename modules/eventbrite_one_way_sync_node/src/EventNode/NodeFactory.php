@@ -33,7 +33,7 @@ class NodeFactory implements NodeFactoryInterface {
 
           if (isset($field_values[0]['value']) && substr($field_values[0]['value'], 0, strlen($account_label . ':')) == $account_label . ':') {
             // We have a hit.
-            $eventbrite_account_label = $account_label;
+            $eventbrite_account_label = (string) $account_label;
             $struct = $this->nodeStruct($entity, $info['struct_field']);
             return $entity;
           }

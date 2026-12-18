@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\eventbrite_one_way_sync\Unit\WebhookManager;
 
-use Drupal\eventbrite_one_way_sync\WebhookManager\WebhookProcessorValid;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\eventbrite_one_way_sync\WebhookManager\WebhookProcessorValid;
 
 /**
  * Test WebhookProcessorValid.
  *
  * @group eventbrite_one_way_sync
  */
+#[Group('eventbrite_one_way_sync')]
 class WebhookProcessorValidTest extends TestCase {
 
   /**
@@ -25,10 +28,11 @@ class WebhookProcessorValidTest extends TestCase {
    * @cover ::eventId
    * @dataProvider providerEventId
    */
+  #[DataProvider('providerEventId')]
   public function testEventId(string $message, string $input, string $expected) {
     $object = $this->getMockBuilder(WebhookProcessorValid::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'payload',
       ])
       ->disableOriginalConstructor()
@@ -55,7 +59,7 @@ class WebhookProcessorValidTest extends TestCase {
   /**
    * Provider for testEventId().
    */
-  public function providerEventId() {
+  public static function providerEventId() {
     return [
       [
         'message' => 'happy path',
@@ -78,10 +82,11 @@ class WebhookProcessorValidTest extends TestCase {
    * @cover ::eventbriteAccountName
    * @dataProvider providerEventbriteAccountName
    */
+  #[DataProvider('providerEventbriteAccountName')]
   public function testEventbriteAccountName(string $message, string $input, string $expected) {
     $object = $this->getMockBuilder(WebhookProcessorValid::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'payloadConfig',
       ])
       ->disableOriginalConstructor()
@@ -108,7 +113,7 @@ class WebhookProcessorValidTest extends TestCase {
   /**
    * Provider for testEventbriteAccountName().
    */
-  public function providerEventbriteAccountName() {
+  public static function providerEventbriteAccountName() {
     return [
       [
         'message' => 'happy path',
