@@ -206,8 +206,11 @@ abstract class SessionBase implements SessionInterface {
     $client = new Client();
 
     $response = $client->request('GET', $full_url, [
-      'query' => $query_params + [
-        'token' => $this->apiKey(),
+      'query' => $query_params,
+      // Do not put the token in the URL: Guzzle includes the full URL in its
+      // exception messages, which end up in the logs.
+      'headers' => [
+        'Authorization' => 'Bearer ' . $this->apiKey(),
       ],
     ]);
 

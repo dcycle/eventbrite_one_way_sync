@@ -46,5 +46,5 @@ services:
 # See https://github.com/docker/compose/issues/3736.
 networks:
   default:
-    external:
-      name: eventbrite_one_way_sync_default
+    name: eventbrite_one_way_sync_default
+    external: true

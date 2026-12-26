@@ -11,7 +11,7 @@ const ORGANIZATION='MY_ORGANIZATION';
 const TOKEN='MY_TOKEN';
 
 try {
-  check_token(get('token'));
+  check_authorization(getallheaders()['Authorization'] ?? '');
 
   switch (get('url')) {
     case 'organizations/' . ORGANIZATION . '/members/':
@@ -39,9 +39,9 @@ catch (\Throwable $t) {
   print_r('(' . $t->getLine() . ')');
 }
 
-function check_token(string $token) {
-  if ($token !== TOKEN) {
-    throw new \Exception('Please use ?token=' . TOKEN);
+function check_authorization(string $authorization) {
+  if ($authorization !== 'Bearer ' . TOKEN) {
+    throw new \Exception('Please use the header Authorization: Bearer ' . TOKEN);
   }
 }
 
