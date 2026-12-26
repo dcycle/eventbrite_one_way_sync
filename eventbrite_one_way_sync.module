@@ -6,6 +6,8 @@
  */
 
 // @codingStandardsIgnoreStart
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\eventbrite_one_way_sync\Hook\EventbriteOneWaySyncHooks;
 use Drupal\eventbrite_one_way_sync\EventbriteOneWaySync;
 // @codingStandardsIgnoreEnd
 
@@ -26,6 +28,7 @@ function eventbrite_one_way_sync() : EventbriteOneWaySync {
 /**
  * Implements hook_cron().
  */
+#[LegacyHook]
 function eventbrite_one_way_sync_cron() {
-  eventbrite_one_way_sync()->hookCron();
+  \Drupal::service(EventbriteOneWaySyncHooks::class)->cron();
 }

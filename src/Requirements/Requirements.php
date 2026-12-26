@@ -2,6 +2,7 @@
 
 namespace Drupal\eventbrite_one_way_sync\Requirements;
 
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\eventbrite_one_way_sync\Utilities\DependencyInjection;
 
@@ -35,7 +36,7 @@ class Requirements {
       'title' => $this->t('Number of eventbrite_one_way_sync plugins'),
       'description' => 'In order to be useful, eventbrite_one_way_sync requires at least one plugin in order to process events. In the absence of plugins, you might want to consider uninstalling this module.',
       'value' => count($this->plugins()),
-      'severity' => count($this->plugins()) ? REQUIREMENT_INFO : REQUIREMENT_WARNING,
+      'severity' => count($this->plugins()) ? RequirementSeverity::Info : RequirementSeverity::Warning,
     ];
 
     return $requirements;

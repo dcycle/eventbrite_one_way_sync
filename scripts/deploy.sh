@@ -6,8 +6,8 @@
 #
 set -e
 
-if [ "$1" != "11" ] && [ "$1" != "10" ]; then
-  >&2 echo "Please specify 11 or 10"
+if [ "$1" != "11" ] && [ "$1" != "12" ]; then
+  >&2 echo "Please specify 11 or 12"
   exit 1;
 fi
 
@@ -27,15 +27,15 @@ echo 'rebuild the images if they are out of date.'
 # Use export STANRARD_PORT=1; ./scripts/deploy.sh if you want to test this on
 # a live server to get around Eventbrite's disdain at non-standard ports.
 if [ "$STANDARD_PORT" == 1 ]; then
-  docker-compose -f docker-compose.yml -f docker-compose."$1".yml -f docker-compose.standard_port.yml up -d --build
+  docker compose -f docker-compose.yml -f docker-compose."$1".yml -f docker-compose.standard_port.yml up -d --build
 else
-  docker-compose -f docker-compose.yml -f docker-compose."$1".yml up -d --build
+  docker compose -f docker-compose.yml -f docker-compose."$1".yml up -d --build
 fi
 
 echo ''
 echo '-----'
 echo 'Running the deploy scripts on the container.'
-docker-compose exec -T drupal /bin/bash -c 'cd ./modules/custom/eventbrite_one_way_sync/scripts/lib/docker-resources && ./deploy.sh'
+docker compose exec -T drupal /bin/bash -c 'cd ./modules/custom/eventbrite_one_way_sync/scripts/lib/docker-resources && ./deploy.sh'
 
 echo ''
 echo '-----'

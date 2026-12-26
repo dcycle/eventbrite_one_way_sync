@@ -36,3 +36,6 @@ services:
   plugin.manager.eventbrite_one_way_sync:
     class: Drupal\eventbrite_one_way_sync\EventbriteOneWaySyncPluginManager
     parent: default_plugin_manager
+  Drupal\eventbrite_one_way_sync\Hook\EventbriteOneWaySyncHooks:
+    class: Drupal\eventbrite_one_way_sync\Hook\EventbriteOneWaySyncHooks
+    autowire: true

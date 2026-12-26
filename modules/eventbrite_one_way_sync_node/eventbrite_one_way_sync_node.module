@@ -5,8 +5,10 @@
  * Runtime hooks.
  */
 
+use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\eventbrite_one_way_sync_node\EventbriteOneWaySyncNodeInterface;
+use Drupal\eventbrite_one_way_sync_node\Hook\EventbriteOneWaySyncNodeHooks;
 
 /**
  * Quick access to the eventbrite_one_way_sync_node service.
@@ -25,7 +27,7 @@ function eventbrite_one_way_sync_node() : EventbriteOneWaySyncNodeInterface {
 /**
  * Implements hook_entity_presave().
  */
+#[LegacyHook]
 function eventbrite_one_way_sync_node_entity_presave(EntityInterface $entity) {
-  \Drupal::service('eventbrite_one_way_sync_node.field_mapper')
-    ->hookEntityPresave($entity);
+  \Drupal::service(EventbriteOneWaySyncNodeHooks::class)->entityPresave($entity);
 }
